@@ -206,7 +206,7 @@ function parseCsvRecord(csv: string, start: number, len: number): { fields: stri
         break
       }
     } else {
-      // Unquoted field — read until comma or end-of-record
+      // Unquoted field - read until comma or end-of-record
       const fieldStart = pos
       while (pos < len && csv[pos] !== ',' && csv[pos] !== '\r' && csv[pos] !== '\n') {
         pos++

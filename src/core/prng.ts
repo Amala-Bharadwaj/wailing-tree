@@ -1,5 +1,5 @@
 /**
- * mulberry32 — a fast, public-domain 32-bit seeded PRNG.
+ * mulberry32 - a fast, public-domain 32-bit seeded PRNG.
  *
  * Returns a function that produces numbers in [0, 1) deterministically
  * from the given integer seed. The seed is treated as a uint32.

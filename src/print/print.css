@@ -1,0 +1,94 @@
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: white;
+  color: black;
+  padding: 1.25rem;
+  border: 1px dashed #999;
+  border-radius: 4px;
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.card .phone {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.card-header {
+  border-bottom: 2px solid black;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-section {
+  margin-bottom: 0.75rem;
+}
+
+.card-section h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #555;
+}
+
+.card-section p,
+.card-section ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.card-section ol {
+  font-size: 0.95rem;
+}
+
+@media print {
+  .screen-only {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .cards-container {
+    display: block;
+  }
+
+  .card {
+    page-break-after: always;
+    break-after: page;
+    border: 1px dashed #999;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    background: white !important;
+    color: black !important;
+  }
+
+  .card-section h4 {
+    color: #555 !important;
+  }
+
+  .warning,
+  .controls,
+  .button-group,
+  header,
+  h2 {
+    display: none !important;
+  }
+}

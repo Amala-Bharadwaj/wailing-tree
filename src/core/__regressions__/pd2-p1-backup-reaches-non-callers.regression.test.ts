@@ -1,5 +1,5 @@
 /**
- * Regression: PD2 counterexample — initial drill.ts marked targets reached before
+ * Regression: PD2 counterexample - initial drill.ts marked targets reached before
  * drawing whether they answered, so with p=1 non-callers reached via backup were
  * still marked reached. Fixed by drawing BEFORE marking a target reached.
  *

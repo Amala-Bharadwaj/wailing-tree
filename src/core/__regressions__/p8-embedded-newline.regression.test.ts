@@ -14,7 +14,7 @@ import { describe, it, expect } from 'vitest'
 import { parseCsv, serializeCsv } from '../roster.js'
 import type { Member } from '../model.js'
 
-describe('regression: P8 shrunk counterexample — embedded newline in name', () => {
+describe('regression: P8 shrunk counterexample - embedded newline in name', () => {
   it('round-trips a roster where a member name contains a newline character', () => {
     const roster: Member[] = [
       {

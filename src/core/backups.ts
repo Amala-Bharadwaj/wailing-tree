@@ -22,8 +22,8 @@ export function assignBackups(tree: CallTree, roster: Roster): Result<CallTree> 
   const candidates = roster.filter(m => m.canCall).sort((a, b) => a.id < b.id ? -1 : 1)
 
   for (const node of collectBfs(rootCopy)) {
-    if (node.children.length === 0) continue // leaf — no backup needed
-    if (node.memberId === rootCopy.memberId) continue // root failure is unrecoverable — skip
+    if (node.children.length === 0) continue // leaf - no backup needed
+    if (node.memberId === rootCopy.memberId) continue // root failure is unrecoverable - skip
 
     const sub = subtreeIds(node)
     const backup = candidates.find(

@@ -46,3 +46,36 @@ Pinned regression test: `src/core/__regressions__/pd2-p1-backup-reaches-non-call
 - Example tests (7): p=0 (everyone reached), p=1 (only root), root always at t=0, backup activation observable, params validation
 - Property tests (5): PD1 (p=0 → all reached, totalTime = depth × callDuration), PD2 (p=1 → only root), PD3 (determinism), PD4 (timing causality: child reached ≥ caller + callDuration), PD5 (monotone share: higher p → no higher average share reached)
 - **All 62 tests passing** (12 test files, 18s runtime)
+
+
+---
+
+## 2026-12-02T22:38 — Wailing Tree UI implementation ✓
+
+Wrote spec files (requirements.md EARS, design.md, tasks.md) under `.kiro/specs/wailing-ui/`. Created demo roster `public/demo-rosters/scout-troop.json` (24 members, 20 canCall, 4 cannot, 555-01xx phones, fictional scout-troop names). Built all four screens and scaffolding.
+
+### Files created
+
+- `src/index.css` — global palette (near-black bg, bone-white fg, amber accent, teal cold-accent, grey missed), layout, focus rings, table, tabs, print cards
+- `src/App.tsx` — 4-tab shell (Roster / Tree / Drill / Print), roster state in localStorage
+- `src/main.tsx` — entry point
+- `src/ui/RosterEditor.tsx` — editable table, inline CSV paste (`parseCsv`), "Load demo roster" via fetch, save to localStorage, export JSON blob, import JSON file
+- `src/ui/TreeView.tsx` — SVG call-tree with BFS layout (root at base, branches up), k slider (2–6), root dropdown, warning list on invalid input, depth + stats panel
+- `src/ui/DrillView.tsx` — seed input, no-answer slider, call-duration slider, animated wail (amber = reached, teal = via backup, grey = missed), step-through mode under `prefers-reduced-motion`, drill summary (total time, missed list)
+- `src/print/PrintView.tsx` — one card per member: who calls you, who you call with phone numbers, backup instruction, loop-back call to root; exports `buildCard` and `extractCardPhones` for property tests
+- `src/print/print.css` — card layout, `@media print` strips all colour and navigation, cuts on dashed border
+- `src/print/PrintView.property.test.ts` — property PU1: exactly one card per member; every phone on a card belongs to a valid roster member
+
+### Build errors caught by tsc
+
+Three categories, all fixed before the log entry:
+
+1. **Unused imports** (`useCallback`, `useEffect` in DrillView) — removed.
+2. **Unused variables** (`result` parameter in `animateWaves`, `parentLayer` in `lineColour`, `tree` from useMemo destructure) — removed or prefixed `_`.
+3. **TypeScript strict cast** (`{ [k: string]: unknown }` cannot be directly cast to `{ message: string }` etc.) — threaded via `unknown` first (`error as unknown as { ... }`).
+
+### Test results
+
+**All 64 tests passing** (14 test files, ~17s):
+- 62 pre-existing core tests (unchanged)
+- 1 new: `PU1 – Print card correctness` (300 runs, fast-check)

@@ -68,7 +68,7 @@ describe('P5 – Backup validity', () => {
         const memberMap = new Map(roster.map(m => [m.id, m]))
 
         for (const node of collectBfs(root)) {
-          if (node.children.length === 0) continue // leaf — no backup needed
+          if (node.children.length === 0) continue // leaf - no backup needed
           if (node.memberId === root.memberId) continue // root has no backup (root failure unrecoverable)
 
           if (!node.backup) {

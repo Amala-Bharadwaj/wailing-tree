@@ -108,7 +108,7 @@ export function runDrill(
   const reached = new Map<string, { reachedAt: number; viaBackup: boolean }>()
 
   // Priority queue implemented as a sorted array (roster ≤ 80, so this is fine)
-  // Seed the queue with the root — root is always reached at time 0.
+  // Seed the queue with the root - root is always reached at time 0.
   const rootNode = tree.index.get(tree.root.memberId)!
   reached.set(tree.root.memberId, { reachedAt: 0, viaBackup: false })
 
@@ -166,7 +166,7 @@ export function runDrill(
         })
       }
     } else {
-      // Does not answer — activate backup if available
+      // Does not answer - activate backup if available
       activateBackup(node, scheduledAt, viaBackup)
     }
   }
@@ -193,7 +193,7 @@ export function runDrill(
 // ---------------------------------------------------------------------------
 
 /**
- * Runs `n` independent drills with seeds `baseSeed + 0`, `baseSeed + 1`, …
+ * Runs `n` independent drills with seeds `baseSeed + 0`, `baseSeed + 1`, ...
  * and returns aggregate statistics.
  */
 export function runDrills(

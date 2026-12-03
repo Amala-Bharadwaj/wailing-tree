@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest'
 import { buildTree } from '../tree.js'
 import type { Member } from '../model.js'
 
-describe('regression: P1 shrunk counterexample — insufficient capacity', () => {
+describe('regression: P1 shrunk counterexample - insufficient capacity', () => {
   it('buildTree returns InsufficientCapacityError when 1 caller cannot accommodate all non-callers', () => {
     const members: Member[] = [
       { id: 'ca6409f3-8575-53a4-8000-00041a90e8b0', name: ' ', phone: '555-0100', canCall: true },
