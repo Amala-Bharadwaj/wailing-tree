@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { buildTree } from './tree.js'
 import { assignBackups } from './backups.js'
-import { runDrill, treeDepth } from './drill.js'
+import { runDrill, runDrills, treeDepth } from './drill.js'
 import { mulberry32 } from './prng.js'
 import type { Member, Roster } from './model.js'
 
@@ -200,5 +200,72 @@ describe('runDrill', () => {
     expect(result.ok).toBe(false)
     if (result.ok) return
     expect(result.error.kind).toBe('InvalidParamsError')
+  })
+})
+
+describe('runDrills', () => {
+  it('p95Time is computed when shareReached >= 0.95', () => {
+    const roster: Roster = ['r', 'a', 'b', 'c', 'd', 'e', 'f'].map(id => mkMember(id, true))
+    const treeResult = buildTree(roster, 2, 'r')
+    expect(treeResult.ok).toBe(true)
+    if (!treeResult.ok) return
+
+    const backupResult = assignBackups(treeResult.value, roster)
+    expect(backupResult.ok).toBe(true)
+    if (!backupResult.ok) return
+
+    const tree = backupResult.value
+
+    const result = runDrills(
+      50,
+      1000,
+      tree,
+      roster,
+      {
+        callDuration: 2,
+        noAnswerProbability: 0.05,
+        backupWait: 1,
+      },
+      mulberry32,
+    )
+
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+
+    expect(result.value.shareReached).toBeGreaterThanOrEqual(0.95)
+    expect(result.value.p95Time).not.toBeNull()
+    expect(typeof result.value.p95Time).toBe('number')
+  })
+
+  it('p95Time is null when shareReached < 0.95', () => {
+    const roster: Roster = ['r', 'a', 'b', 'c', 'd'].map(id => mkMember(id, true))
+    const treeResult = buildTree(roster, 2, 'r')
+    expect(treeResult.ok).toBe(true)
+    if (!treeResult.ok) return
+
+    const backupResult = assignBackups(treeResult.value, roster)
+    expect(backupResult.ok).toBe(true)
+    if (!backupResult.ok) return
+
+    const tree = backupResult.value
+
+    const result = runDrills(
+      20,
+      2000,
+      tree,
+      roster,
+      {
+        callDuration: 2,
+        noAnswerProbability: 0.8,
+        backupWait: 1,
+      },
+      mulberry32,
+    )
+
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+
+    expect(result.value.shareReached).toBeLessThan(0.95)
+    expect(result.value.p95Time).toBeNull()
   })
 })

@@ -79,3 +79,11 @@ Three categories, all fixed before the log entry:
 **All 64 tests passing** (14 test files, ~17s):
 - 62 pre-existing core tests (unchanged)
 - 1 new: `PU1 – Print card correctness` (300 runs, fast-check)
+
+
+
+---
+
+## 2026-12-02T22:51 — Spec audit fixes ✓
+
+spec-auditor flagged two risks: (1) `prefers-reduced-motion` auto-animated anyway (both branches called `setVisibleWave(-1)` before checking reducedMotion), fixed by flattening to single set + early-return; (2) `runDrills` p95Time field untested, fixed by adding two example tests (p95Time computed when shareReached ≥ 0.95; p95Time null when shareReached < 0.95). All 66 tests pass.

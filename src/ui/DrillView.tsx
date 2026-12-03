@@ -59,10 +59,8 @@ export default function DrillView({ roster }: Props) {
     if (!result.ok) return
     setDrillResult(result.value)
     setIsComplete(false)
-    if (reducedMotion) {
-      setVisibleWave(-1)
-    } else {
-      setVisibleWave(-1)
+    setVisibleWave(-1)
+    if (!reducedMotion) {
       animateWaves(result.value, maxDepth)
     }
   }
