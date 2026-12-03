@@ -7,3 +7,4 @@ coverage/
 .DS_Store
 EXPLAIN.tmp.md
 QUESTIONS.md
+video/*.mp4
