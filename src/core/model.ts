@@ -34,6 +34,7 @@ export type CoreError =
   | { kind: 'InsufficientCapacityError'; needed: number; available: number }
   | { kind: 'NoBackupAvailableError'; callerId: string }
   | { kind: 'MemberNotFoundError'; id: string }
+  | { kind: 'InvalidParamsError'; field: string; message: string }
 
 /** Discriminated union result type. No thrown errors cross public API boundaries. */
 export type Result<T> = { ok: true; value: T } | { ok: false; error: CoreError }
