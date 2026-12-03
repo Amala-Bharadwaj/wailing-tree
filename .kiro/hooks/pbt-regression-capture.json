@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pin property-test counterexamples",
+      "description": "After a spec task, turns any shrunk property-test counterexample into a permanent example test",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "agent",
+        "prompt": "If any property-based test failed during the task that just finished, take the shrunk counterexample fast-check reported (the minimal roster, k, root and seed) and add it as an example-based test in src/core/__regressions__/, one file per property, named after the property and the date. The test must assert the invariant from .kiro/steering/call-tree-domain.md that failed. Do not change implementation code in this step. If no property test failed, do nothing."
+      },
+      "enabled": true
+    }
+  ]
+}

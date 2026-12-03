@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check UI against haunt-ui rules",
+      "description": "Reviews saved UI and print files against .kiro/steering/haunt-ui.md",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/](ui|print)[\\\\/].*\\.(tsx|css)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Check the file just saved against .kiro/steering/haunt-ui.md: text contrast at WCAG AA, prefers-reduced-motion handling for any animation, keyboard access and focus rings for controls, and no Halloween styling in print output. List each violation with the line. Fix only clear violations; ask before any layout change."
+      },
+      "enabled": true
+    }
+  ]
+}

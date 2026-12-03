@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run core tests on save",
+      "description": "Runs the example and property-based tests in src/core whenever the agent saves a core file",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/]core[\\\\/].*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run src/core --reporter=dot" },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

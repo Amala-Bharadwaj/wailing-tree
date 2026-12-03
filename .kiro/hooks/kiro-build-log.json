@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Append to Kiro build log",
+      "description": "Records each completed spec task in docs/KIRO_LOG.md for the hackathon write-up",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "agent",
+        "prompt": "Append one entry to docs/KIRO_LOG.md (create it if missing) for the spec task that just finished: the spec name and task number, the files changed, which tests ran and whether they passed, and any property-test failure with its shrunk counterexample. Plain sentences, no more than five lines. Do not edit any other file."
+      },
+      "enabled": true
+    }
+  ]
+}
