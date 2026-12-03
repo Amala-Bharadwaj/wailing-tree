@@ -37,10 +37,10 @@ Property tests found three problems during the build (a CSV parser that broke on
 ## How it was built with Kiro
 
 - **Steering** (`.kiro/steering/`): product, tech and structure docs always loaded; the call tree rules and UI rules loaded only for matching files.
-- **Specs** (`.kiro/specs/`): three Requirements-First specs, `call-tree-core`, `drill-simulation` and `wailing-ui`, each with EARS requirements, a design with correctness properties, and tasks.
+- **Specs** (`.kiro/specs/`): three Requirements-First specs, `call-tree-core`, `drill-simulation` and `wailing-ui`, each with EARS requirements, a design with correctness properties, and tasks. Kiro implemented each spec's tasks in Kiro CLI headless mode.
 - **Property-based testing:** every invariant in the call tree rules became an acceptance criterion and then a fast-check property.
-- **Hooks and MCP** (`.kiro/hooks/`, `.kiro/settings/mcp.json`): test-on-save, regression capture, build log and UI rule checks; Playwright and fetch MCP servers.
-- The build ran through Kiro CLI.
+- **Custom agent** (`.kiro/agents/spec-auditor.json`): a read-only agent that checks every acceptance criterion against the code and tests. Its report is `docs/SPEC_AUDIT.md`; Kiro then fixed its top two findings.
+- **Hooks and MCP** (`.kiro/hooks/`, `.kiro/settings/mcp.json`): test-on-save, regression capture, build log and UI rule hooks, plus Playwright and fetch MCP servers, are configured for the IDE. The headless CLI runs did not trigger them.
 
 ## Run it
 
